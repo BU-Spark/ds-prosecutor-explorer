@@ -1,7 +1,5 @@
 # Northwestern District: prosecution analysis (2017-2024)
 
-Owner: Advika
-
 Northwestern District = Hampshire County + Franklin County + the town of Athol (Worcester County).
 
 ## What is in this folder
@@ -11,10 +9,6 @@ Northwestern District = Hampshire County + Franklin County + the town of Athol (
 | `northwestern_analysis.ipynb` | The whole analysis. **Part A** looks at the raw files and fixes each problem (look, then fix, then check). **Part B** follows the team template (`county_analysis_template.ipynb`) and answers Q1-Q8 with the shared `viz_style.py` and `county_charts.py`. |
 
 Charts are saved to `figures/northwestern/` at the repo root (300 DPI, same file names as the other counties).
-
-## Data needed (not in GitHub)
-
-Raw data is never committed (`.gitignore` blocks `.xlsx` and `.parquet`). Put these files in one folder on your computer and set `DATA_DIR` in the "Load Data" cell:
 
 | File | Used for |
 |---|---|
@@ -84,7 +78,3 @@ These are lower than the Sprint 1 slides because Motor Vehicle cases are now lef
 - Convicted cases: 42% incarceration, 37% probation, 14% fines/other.
 - Bail (2020-2024): 75% released on recognizance, 18% cash bail (median $750), 6% held without bail.
 - Median 153 days from filing to disposition; it peaked at 231 days for 2020 cases.
-
-## Questions for the client
-
-See the last section of the notebook.
