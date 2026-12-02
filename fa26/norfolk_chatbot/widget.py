@@ -31,6 +31,10 @@ def _height(spec: dict, n_cats: int, n_series_shown: int) -> int:
     names = [s["name"] for s in spec["series"]]
     legend_rows = 0 if len(names) < 2 else math.ceil(sum(len(n) * 7 + 34 for n in names) / 640)
     head = 64 + (18 if len(spec.get("meta", "")) > 70 else 0)
+    if spec["kind"] == "heatmap":
+        return 64 + 56 + max(1, n_series_shown) * 30 + 22 + 94
+    if spec["kind"] == "scatter":
+        return head + 340 + 94
     if spec["kind"] == "dot":
         chart = 40 + n_cats * 36
     elif spec["kind"] == "barh":
@@ -40,8 +44,13 @@ def _height(spec: dict, n_cats: int, n_series_shown: int) -> int:
     return head + legend_rows * 28 + chart + 94
 
 
-def chart_html(store: Store, chart_id: str, from_year=None, to_year=None, series=None) -> tuple[str, int]:
+def chart_html(store: Store, chart_id: str, from_year=None, to_year=None, series=None,
+               compact: bool = False, kind: str | None = None) -> tuple[str, int]:
+    """compact=True (chat answers) drops the how-to hint line under the chart.
+    kind redraws the same data as another chart type (line, grouped, barh, dot, stacked)."""
     spec = dict(store.spec(chart_id))
+    if kind:
+        spec["kind"] = kind
     spec["colors"] = colors_for(store, spec)
     spec["codeNotes"] = _code_notes(store, spec)
     names = [s["name"] for s in spec["series"]]
@@ -55,7 +64,7 @@ def chart_html(store: Store, chart_id: str, from_year=None, to_year=None, series
     else:
         y_from = y_to = None
         n_cats = len(cats)
-    payload = {"spec": spec, "yFrom": y_from, "yTo": y_to, "hidden": hidden}
+    payload = {"spec": spec, "yFrom": y_from, "yTo": y_to, "hidden": hidden, "compact": compact}
     data = json.dumps(payload, ensure_ascii=False).replace("</", "<\\/")
     html = TEMPLATE.replace("/*__DATA__*/null", data) + FIT_SCRIPT
     return html, _height(spec, n_cats, len(names) - len(hidden))
