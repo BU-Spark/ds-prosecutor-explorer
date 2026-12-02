@@ -9,6 +9,11 @@ output/
 # python / jupyter
 __pycache__/
 .ipynb_checkpoints/
+__pycache__/
+fa26/norfolk_eda/charts/*.png
+**/.streamlit/secrets.toml
+# figures live in the team Google Drive, not in git
+*.png
 .venv/
 .DS_Store
 .env
