@@ -1,78 +1,146 @@
-
 <h1 align="center">
   <br>
   <a href="https://www.bu.edu/spark/" target="_blank"><img src="https://www.bu.edu/spark/files/2023/08/logo.png" alt="BUSpark" width="200"></a>
   <br>
-  Project README Template <change to project name>
+  Prosecutor Explorer
   <br>
 </h1>
 
-<h4 align="center">A template for the project readme file. </h4> <change to repo short description>
+<h4 align="center">Ten Massachusetts DA data extracts turned into one comparable set of answers to eight questions about prosecution, plus a grounded Norfolk County chatbot, for the Massachusetts Prosecutor Data Project (MPDP).</h4>
 
 <p align="center">
-  <a href="#key-features">Key Features</a> •
-  <a href="#how-to-use">How To Use</a> •
   <a href="#project-description">Project Description</a> •
-  <a href="#data-locations">Data Locations</a>
+  <a href="#repository-structure">Repository Structure</a> •
+  <a href="#outputs">Outputs</a> •
+  <a href="#how-to-use">How To Use</a> •
+  <a href="#data-locations">Data Locations</a> •
+  <a href="#handoff-notes">Handoff Notes</a>
 </p>
 
-## Key Features
-In this section you will be including a list of key features of your code/project.
-
-You should also include a short description of what each part of your code does. (Detailed description in the readme of each directory, if applicable)
-* /path/to/directory - function and description
-  - Key notes
-* /path/to/script - function and description
-  - Key notes
-* Lorem Ipsum - Dolor Sit Amet
-  - Consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
-* Duis Aute Irure Dolor
-  - Excepteur sint occaecat
-* Excepteur Sint Occaecat
-  - Curabitur efficitur, nunc non ultricies gravida, felis purus posuere eros, sed faucibus sapien est nec quam. Nulla at nisl nisl.
- 
-## How To Use
-
-To clone and run this application, you'll need <a href="https://git-scm.com" target="_blank">Git</a>
-From your command line:
-
-```bash
-# Clone this repository
-$ git clone [repo link]
-
-# Further Instructions
-...
-```
-
-Create a new branch from dev, add changes on the new branch you just created.
-
-You will want to look into <a href="https://git-scm.com/docs/git-branch" target="_blank">git branch</a> and <a href="https://git-scm.com/docs/git-checkout" target="_blank">git checkout</a>
-
-```bash
-# Create and Checkout a new branch if it doesn't exist
-$ git checkout -b your-branch main
-...
-```
-
-Open a Pull Request to dev. Add your PM and TPM as reviewers. 
-
-At the end of the semester during project wrap up open a final Pull Request to main from dev branch.
- 
 ## Project Description
 
-In this section, you should include the project description, either from the client or spark.
+Massachusetts has 11 DA districts. Each releases case and charge records under public-records requests, but every office exports them in its own format, with its own codes, missing fields and errors. A number computed naively from two of these files can look comparable and mean two different things.
 
-Please make sure it reflects what you see on the documents (project description) you recieved.
+Goals for Fall 2026 (DS 701, BU Spark!):
 
-* Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi. Donec vel nunc at libero ultrices tincidunt. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae; Mauris ut ligula nec risus posuere ultricies at et ligula. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas.
-* Veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+1. **Honest data audit:** check what each extract contains, document every county quirk, and flag where processed numbers do not hold up.
+2. **Standardized analysis:** answer the same eight questions in every county with one set of definitions and one chart style.
+3. **Working chatbot:** a prototype grounded in verified summary tables, with sources and refusals.
+4. **Evaluation framework:** a test set of questions with expected answers that future teams can rerun.
 
-## Data locations
+**Client:** Massachusetts Prosecutor Data Project (Nasser Eledroos)
+**Spark! PM / TPM:** Sophie Shan / Jihyeon Yun
+**Team:** Pari, Ahthitkitt Pasahahnunwut, Advika Udumula, Peiching Kan, Pavan Kumar Reddy Balpunuri
 
-In this section, you should include the location of all of your datasets for the project (if applicable)
+### The eight shared questions (cases filed 2017 to 2024)
 
-<a href="dataset-documentation">Dataset Documentation</a>
-* Location 1: [location]
-  - [description]
-* Location 2: [location]
-  - [description]
+| # | Topic | Question |
+|---|---|---|
+| Q1 | Volume and trend | How many cases were filed each year, and how has that changed since 2017? |
+| Q2 | Per-capita rate | How many cases are filed per 10,000 residents? |
+| Q3 | Case outcomes | What share end in dismissal, diversion, plea, trial conviction or acquittal? |
+| Q4 | Sentencing | What share of convictions lead to incarceration, probation or fines? |
+| Q5 | Pretrial and bail | What share are held pretrial, and how often is cash bail set? |
+| Q6 | Time to disposition | What is the median time from filing to disposition, by case type? |
+| Q7 | Disparities | Do dismissal and incarceration rates differ by race and sex? |
+| Q8 | With controls | Do racial gaps remain within the same offense and prior record? |
+
+Agreed definitions (full detail in `county_analysis_template.ipynb` and the final report): one case = one docket per defendant; most serious charge decides offense, court, race and sex; case outcome = most severe outcome across charges; minor motor-vehicle offenses excluded (OUI kept); fields more than 20% missing are reported as insufficient data; cells under 30 cases are suppressed; prior record = same person's cases in the 3 years before.
+
+Norfolk answered six client questions specific to that county (2017 to 2025) instead of the shared eight, and those results feed the chatbot. No extract was available for Bristol County.
+
+## Repository Structure
+
+```
+.
+├── county_analysis_template.ipynb   # start here for any new county: section order + Q1-Q8 skeleton
+├── county_charts.py                 # one metric/plot function per question, prior record, small-cell suppression
+├── viz_style.py                     # outcome buckets, severity order, colors, plotting helpers
+├── berkshire_analysis.ipynb         # Berkshire Q1-Q8
+├── cape_and_islands_analysis.ipynb  # Cape & Islands Q1-Q8
+├── norfolk_six_shared_questions_2017_2025.ipynb  # Norfolk six client questions
+├── analysis/                        # loaders for Berkshire and Cape & Islands, annual population CSV
+├── dataset-documentation/           # DATASETDOC-fa26.md (Spark dataset doc) + DATA_DICTIONARY.md (field definitions)
+└── fa26/
+    ├── requirements.txt
+    ├── worcester/          # Worcester: raw EDA, raw cross-check, Q1-Q8
+    ├── plymouth/           # Plymouth: EDA, raw cross-check, Q1-Q8
+    ├── middlesex/          # Middlesex: EDA and Q1-Q8
+    ├── suffolk/            # Suffolk: Q1-Q8
+    ├── northwestern/       # Northwestern District (Hampshire + Franklin + Athol): Q1-Q8
+    ├── essex_hampden_eda/  # Essex and Hampden: Q1-Q8 notebooks + EDA scripts
+    ├── norfolk_eda/        # Norfolk six client questions + self-contained HTML dashboard
+    ├── norfolk_chatbot/    # Streamlit chatbot + TEST_QUESTIONS.md
+    └── data/               # local data folder (gitignored except Middlesex)
+```
+
+Each county notebook follows the same pipeline: clean the raw extract (every fix shown with evidence in a "look" cell and checked in a "fix and check" cell), map its codes onto shared categories, build the standard case table, then draw every chart with the shared functions.
+
+## Outputs
+
+* **Final report:** in the [Spark! Drive folder](https://drive.google.com/drive/folders/1PbNgwtEykh0Kj_AcsX2J_GUFHoskQRGi). It has results for every question, what each county could answer, and recommendations.
+* **Norfolk chatbot (live, password protected):** https://norfolk-chatbot.streamlit.app
+* **Chatbot test set:** `fa26/norfolk_chatbot/TEST_QUESTIONS.md`, 17 questions (10 to answer, 7 to decline) with ground-truth answers
+* **County notebooks:** one executed notebook per county (see structure above)
+* **Figures:** each notebook writes charts to `figures/<county>/` at 300 DPI. Figures are not tracked in git; they are stored in the [Spark! Drive folder](https://drive.google.com/drive/folders/1PbNgwtEykh0Kj_AcsX2J_GUFHoskQRGi).
+* **Final presentation / poster:** in the [Spark! Drive folder](https://drive.google.com/drive/folders/1PbNgwtEykh0Kj_AcsX2J_GUFHoskQRGi)
+
+## How To Use
+
+```bash
+git clone https://github.com/BU-Spark/ds-prosecutor-explorer.git
+cd ds-prosecutor-explorer
+git checkout dev
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r fa26/requirements.txt openpyxl pyarrow
+jupyter lab
+```
+
+1. Get the raw data from the Spark! Drive folder and put it where the county notebook's data path cell points (`DATA_DIR`, `BASE`, or `PROSECUTOR_DATA_ROOT` for Berkshire / Cape & Islands).
+2. Launch Jupyter from the repo root so notebooks can import `viz_style.py` and `county_charts.py`.
+3. Run all cells. Q2 downloads Census population and needs internet.
+
+Chatbot: see `fa26/norfolk_chatbot/README.md`. It needs an `OPENROUTER_API_KEY` in `.env` or Streamlit secrets, and runs in offline mode without one.
+
+## Data Locations
+
+Raw DA extracts and the client's processed files are **not** in this repo (blocked by `.gitignore`), with one exception: Middlesex raw and cleaned CSVs are in `fa26/data/middlesex/`. Everything else lives in the Spark! Google Drive project folder: https://drive.google.com/drive/folders/1PbNgwtEykh0Kj_AcsX2J_GUFHoskQRGi
+
+See [`dataset-documentation/DATASETDOC-fa26.md`](dataset-documentation/DATASETDOC-fa26.md) for every dataset, its source and known issues, and [`dataset-documentation/DATA_DICTIONARY.md`](dataset-documentation/DATA_DICTIONARY.md) for field definitions, outcome buckets and each county's column mapping.
+
+The records are about real people. Notebooks print no names, judge names or ID numbers, and the chatbot sees only aggregate tables. Keep it that way.
+
+## Handoff Notes
+
+### What we did
+* Audited ten DA extracts (Worcester, Plymouth, Middlesex, Essex, Hampden, Berkshire, Cape & Islands, Northwestern, Suffolk, Norfolk) and documented every quirk: swapped date columns, duplicate export rows, truncated labels, undefined codes, missing fields.
+* Moved from the client's processed files to raw DA extracts where they existed, and cross-checked the processed files that were kept (Worcester, Plymouth) against raw.
+* Agreed on shared definitions with the client and encoded them in `county_analysis_template.ipynb`, `county_charts.py` and `viz_style.py`.
+* Completed Q1-Q8 notebooks for nine counties (about 700,900 cases filed 2017-2024). Only Worcester could answer all eight questions.
+* Answered Norfolk's six client questions (93,295 cases, 2017-2025) with an HTML dashboard.
+* Built and deployed the Norfolk chatbot: Claude Haiku via OpenRouter with tool calls over 12 verified summary charts. It must look up a number before stating it, and it declines what the data can't support.
+
+### Known gaps
+* **Not fully comparable across counties:** start dates differ (filing, arraignment, first event, initiation, case-ID year), and Berkshire and Cape & Islands do not apply the motor-vehicle exclusion.
+* **Q2 not run** for Worcester, Plymouth, Essex and Hampden. The code is there, but the population figures aren't.
+* **Plea vs. trial** is not recorded in Northwestern, Essex and Berkshire, so trial convictions are undercounted there.
+* **Sentence data** is insufficient in Suffolk, Plymouth, Hampden, Cape & Islands and Berkshire (Q4).
+* **Bail data** is missing or unusable in Plymouth, Middlesex, Norfolk (request denied) and Suffolk (2022 onward only).
+* **Q8** can't be measured in Hampden (no person ID) and is supplementary only in Plymouth, Berkshire and Cape & Islands.
+* **2023-2024** outcomes and times are provisional because slow cases are still open.
+* **Chatbot** covers Norfolk only, and the test set has no recorded automated pass rate.
+
+### Suggested next tasks
+1. **Fill Q2 everywhere:** add population for Worcester, Plymouth, Essex and Hampden from the same Census PEP files (vintage 2019 for 2017-2019, vintage 2024 for 2020-2024), stored in one shared population table.
+2. **One motor-vehicle rule:** rerun Berkshire and Cape & Islands with the shared exclusion so Q1 and Q2 compare like for like.
+3. **Package the shared code:** turn `viz_style.py` and `county_charts.py` into a small package with unit tests for the outcome mapping, the case-level rule and the prior-record function.
+4. **Cross-county table:** build one table (county x year x metric, with coverage) as the source for a statewide dashboard.
+5. **Extend the chatbot:** feed it every county's standardized tables, automatically fact-check each number in an answer against its source table, and record the test-set pass rate on every change.
+6. **Support the client's data requests:** plea/trial flag, structured sentences, bail with posting status, true filing dates, stable person IDs, codebooks, raw Suffolk 2017-2024, and a Bristol extract. The final report lists which counties each one unlocks.
+
+### Where to start
+1. Read the final report's Methodology and "What each county could answer" table. Then read `county_analysis_template.ipynb` top to bottom; together they cover every rule the team agreed on.
+2. Skim `dataset-documentation/DATA_DICTIONARY.md` to see how each county's raw columns map onto the shared names.
+3. Open one finished county next to the template. Northwestern and Suffolk are the clearest: every cleaning step has a "look" cell and a "fix and check" cell.
+4. Get Drive access from the PM, pull the data, and rerun one county end to end before changing anything.
+5. For the chatbot, start with `fa26/norfolk_chatbot/README.md`, then run `TEST_QUESTIONS.md` against it to get a baseline pass rate.
