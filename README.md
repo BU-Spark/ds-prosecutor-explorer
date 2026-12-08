@@ -56,22 +56,21 @@ Norfolk answered six client questions specific to that county (2017 to 2025) ins
 ├── county_analysis_template.ipynb   # start here for any new county: section order + Q1-Q8 skeleton
 ├── county_charts.py                 # one metric/plot function per question, prior record, small-cell suppression
 ├── viz_style.py                     # outcome buckets, severity order, colors, plotting helpers
-├── berkshire_analysis.ipynb         # Berkshire Q1-Q8
-├── cape_and_islands_analysis.ipynb  # Cape & Islands Q1-Q8
-├── norfolk_six_shared_questions_2017_2025.ipynb  # Norfolk six client questions
-├── analysis/                        # loaders for Berkshire and Cape & Islands, annual population CSV
 ├── dataset-documentation/           # DATASETDOC-fa26.md (Spark dataset doc) + DATA_DICTIONARY.md (field definitions)
 └── fa26/
     ├── requirements.txt
+    ├── analysis/           # shared loaders for Berkshire and Cape & Islands, annual population CSV
     ├── worcester/          # Worcester: raw EDA, raw cross-check, Q1-Q8
     ├── plymouth/           # Plymouth: EDA, raw cross-check, Q1-Q8
-    ├── middlesex/          # Middlesex: EDA and Q1-Q8
+    ├── middlesex/          # Middlesex: EDA, Q1-Q8
     ├── suffolk/            # Suffolk: Q1-Q8
     ├── northwestern/       # Northwestern District (Hampshire + Franklin + Athol): Q1-Q8
     ├── essex_hampden_eda/  # Essex and Hampden: Q1-Q8 notebooks + EDA scripts
-    ├── norfolk_eda/        # Norfolk six client questions + self-contained HTML dashboard
+    ├── berkshire/          # Berkshire: Q1-Q8
+    ├── cape_and_islands/   # Cape & Islands: Q1-Q8
+    ├── norfolk_eda/        # Norfolk six client questions, analysis script, HTML dashboard
     ├── norfolk_chatbot/    # Streamlit chatbot + TEST_QUESTIONS.md
-    └── data/               # local data folder (gitignored except Middlesex)
+    └── data/               # local data folder (gitignored)
 ```
 
 Each county notebook follows the same pipeline: clean the raw extract (every fix shown with evidence in a "look" cell and checked in a "fix and check" cell), map its codes onto shared categories, build the standard case table, then draw every chart with the shared functions.
