@@ -42,7 +42,7 @@ One row = one case, built by `build_cases()` in the template.
 | `outcome` | category | Most severe outcome across the case's charges |
 | `disposition_date` | date | Latest disposition date across charges |
 
-**Most serious charge:** felony over misdemeanor, then lowest charge number.
+**Most serious charge:** felony over misdemeanor+, misdemeanor, then statutory class; charge number breaks ties (lead charge where no class exists).
 **Excluded:** cases filed outside 2017 to 2024, motor-vehicle-only cases (client request), non-criminal / civil dispositions, cases with any pending charge (from outcome metrics only).
 
 ## 3. Outcome buckets
@@ -78,7 +78,22 @@ One row = one case, built by `build_cases()` in the template.
 | `sex` | `defendant_sex` | `sex_std` | `sex` | `sex_clean` | `Code Sex` | `Gender` |
 | `sentence_type` | `sentence_description` | `Sentence Type Imposed` | `impsd_sentence_type_desc` | `sentence_text` | `Sentence (derived)` | `Sentence Type` |
 
-**Not yet filled in (these notebooks don't use the `COLS` dict):** Plymouth, Norfolk, Berkshire, Cape & Islands. TODO: add a column for each.
+| Shared field | Berkshire | Cape & Islands |
+|---|---|---|
+| `docket_number` | `DistCt Dckt` / `SupCt Dckt` (picked by court) | `Docket Number` |
+| `defendant_id` | `Id Prsn Dfndnt` | `Defendant ID` |
+| `charge_count` | `Chrg Cnt` | None (only total charges per case) |
+| `filing_date` | `Initiated Dt` (filing proxy) | None (year from case-ID prefix, unverified) |
+| `disposition_date` | `Disp Dt` | `Disposition Date` |
+| `disposition` | `Disp Type` + `Disp Desc` | `Disposition` + `Disposition Description` |
+| `charge_level` | `Offns Class` (F / M+ / M-) | `Charge Category` (F / M+ / M-) |
+| `offense_category` | derived from `Chrg Code` / `Chrg Desc` | derived from `Charge Code` / `Charge Code Description` |
+| `court` | `Current or Last Court` / `Court` | `Court Location Description` |
+| `race` | `Race` | `Race` |
+| `sex` | `Gender` | `Defendant Sex` |
+| `sentence_type` | `Sentence Translation` | `Imposed Sent. Type Desc.` |
+
+Plymouth uses the client's processed parquet files (already standardized names such as `charge_count_number`, `court_name`, `race`, `sex`), so it has no raw-column mapping here. Norfolk answered six county-specific questions at charge level rather than the shared Q1-Q8, so it is not mapped to this schema.
 
 County-specific notes:
 * **Worcester:** `docket_number` is empty in the extract; `case_id` is already one docket per defendant.
@@ -86,3 +101,5 @@ County-specific notes:
 * **Hampden:** `defendant_id` only identifies a defendant within a case, so prior record across cases can't be computed.
 * **Essex:** no felony/misdemeanor or offense category field; offense category is built from the charge description, and sentence from jail-time fields.
 * **Norfolk:** PLEA code split by reason code into CWOF, pretrial probation, and guilty plea. No bail data (request denied).
+* **Berkshire:** no filing date; initiation date used as a proxy. Docket chosen from the District or Superior Court docket column depending on court.
+* **Cape & Islands:** no filing date; year comes from the case-ID prefix and is unverified. No charge ordinal, so the most serious charge tiebreak uses charge level only.
