@@ -30,7 +30,7 @@ Goals for Fall 2026 (DS 701, BU Spark!):
 
 **Client:** Massachusetts Prosecutor Data Project (Nasser Eledroos)
 **Spark! PM / TPM:** Sophie Shan / Jihyeon Yun
-**Team:** Pari, Ahthitkitt Pasahahnunwut, Advika Udumula, Peiching Kan, Pavan Kumar Reddy Balpunuri
+**Team:** Parin Shaik, Ahthitkitt Pasahahnunwut, Advika Udumula, Peiching Kan, Pavan Kumar Reddy Balpunuri
 
 ### The eight shared questions (cases filed 2017 to 2024)
 
