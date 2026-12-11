@@ -6,7 +6,7 @@
 |---|---|
 | `suffolk_analysis.ipynb` | The whole analysis. **Part A** looks at the data and fixes each problem (look, then fix, then check). **Part B** follows the team template (`county_analysis_template.ipynb`) and answers Q1-Q8 with the shared `viz_style.py` and `county_charts.py`. |
 
-Charts are saved to `figures/suffolk/` at the repo root (300 DPI, same file names as the other counties).
+Charts are saved to `fa26/figures/suffolk/` (300 DPI, same file names as the other counties).
 
 | File | Used for |
 |---|---|
